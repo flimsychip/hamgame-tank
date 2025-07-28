@@ -3,9 +3,10 @@ package tankgame;
 import tankgame.game.GameWorld;
 import tankgame.menus.EndGamePanel;
 import tankgame.menus.StartMenuPanel;
+import tankgame.util.ResourceManager;
+
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 public class Launcher {
@@ -38,7 +39,7 @@ public class Launcher {
 
     public Launcher() {
         this.jf = new JFrame(); // creating a new JFrame object
-        this.jf.setTitle("Tank Wars Game"); // setting the title of the JFrame window.
+        this.jf.setTitle("awesome tanks"); // setting the title of the JFrame window.
         // when the GUI is closed, this will also shut down the VM
         this.jf.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -102,6 +103,7 @@ public class Launcher {
     }
 
     public static void main(String[] args) {
+        ResourceManager.loadAssets();
         (new Launcher()).initUIComponents();
     }
 }

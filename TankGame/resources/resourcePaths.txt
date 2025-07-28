@@ -1,0 +1,9 @@
+tank1 : tank/tank1.png
+tank2 : tank/tank2.png
+bg : floor/bg.bmp
+menu : menu/title.png
+end sprites
+
+end anims
+
+end sounds
