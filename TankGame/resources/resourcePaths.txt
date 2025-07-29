@@ -1,7 +1,9 @@
+menu : menu/title.png
 tank1 : tank/tank1.png
 tank2 : tank/tank2.png
 bg : floor/bg.bmp
-menu : menu/title.png
+unbreakable : wall/wall1.png
+breakable : wall/wall2.png
 end sprites
 
 end anims

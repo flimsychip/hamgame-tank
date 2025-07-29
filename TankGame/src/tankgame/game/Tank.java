@@ -6,15 +6,13 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.util.EnumSet;
 
-public class Tank{
+public class Tank extends GameObject {
     private static final float TANK_DIST_FROM_EDGE_X = 85;
     private static final float TANK_DIST_FROM_EDGE_Y = 75;
     
     public enum Direction {UP, DOWN, LEFT, RIGHT, SHOOT}
     private final EnumSet<Direction> keysPressed = EnumSet.noneOf(Direction.class);
 
-    private float x;
-    private float y;
     private float vx;
     private float vy;
 
@@ -22,15 +20,10 @@ public class Tank{
     private float R = 3;
     private float ROTATIONSPEED = 2.0f;
 
-    private BufferedImage img;
-
-
     Tank(float x, float y, float vx, float vy, float angle, BufferedImage img) {
-        this.x = x;
-        this.y = y;
+        super(x, y, img);
         this.vx = vx;
         this.vy = vy;
-        this.img = img;
         this.angle = angle;
     }
 
@@ -38,15 +31,16 @@ public class Tank{
 
     void setY(float y) { this. y = y;}
 
-   public void pressed(Direction dir) {
+    public void pressed(Direction dir) {
         keysPressed.add(dir);
     }
 
     public void released(Direction dir) {
         keysPressed.remove(dir);
     }
+
     void update() {
-       if (this.keysPressed.contains(Direction.UP)) {
+        if (this.keysPressed.contains(Direction.UP)) {
             this.moveForwards();
         }
         if (this.keysPressed.contains(Direction.DOWN)) {
@@ -73,7 +67,7 @@ public class Tank{
         vy =  Math.round(R * Math.sin(Math.toRadians(angle)));
         x -= vx;
         y -= vy;
-       checkBorder();
+        checkBorder();
     }
 
     private void moveForwards() {
@@ -84,23 +78,22 @@ public class Tank{
         checkBorder();
     }
 
-
     private void checkBorder() {
         if (x < 30) {
             x = 30;
         }
-        if (x >= GameConstants.GAME_SCREEN_WIDTH - TANK_DIST_FROM_EDGE_X) {
-            x = GameConstants.GAME_SCREEN_WIDTH - TANK_DIST_FROM_EDGE_X;
+        if (x >= GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X) {
+            x = GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X;
         }
         if (y < 30) {
             y = 30;
         }
-        if (y >= GameConstants.GAME_SCREEN_HEIGHT - TANK_DIST_FROM_EDGE_Y) {
-            y = GameConstants.GAME_SCREEN_HEIGHT - TANK_DIST_FROM_EDGE_Y;
+        if (y >= GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y) {
+            y = GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y;
         }
     }
 
-    void drawImage(Graphics g) {
+    public void drawOnto(Graphics g) {
         AffineTransform rotation = AffineTransform.getTranslateInstance(x, y);
         rotation.rotate(Math.toRadians(angle), this.img.getWidth() / 2.0, this.img.getHeight() / 2.0);
         Graphics2D g2d = (Graphics2D) g;

@@ -1,7 +1,5 @@
 package tankgame.util;
 
-import tankgame.game.GameWorld;
-
 import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 import java.awt.image.BufferedImage;
@@ -21,8 +19,8 @@ public class ResourceManager {
      */
     private static BufferedImage loadImg(String path) throws IOException {
         return ImageIO.read(Objects.requireNonNull(
-                GameWorld.class.getClassLoader().getResource(path),
-                "Could not find " + path));
+                ResourceManager.class.getClassLoader().getResource(path),
+                "could not find " + path));
     }
 
     private static void loadSprites(Scanner scan) {
@@ -46,7 +44,7 @@ public class ResourceManager {
 
         while(true) {
             String fullPath = "animations/%s/%s_%04d.png".formatted(path, path, num);
-            if(GameWorld.class.getClassLoader().getResource(fullPath) == null) { break; }
+            if(ResourceManager.class.getClassLoader().getResource(fullPath) == null) { break; }
             newAnim.add(loadImg(fullPath));
             num++;
         }
@@ -70,8 +68,8 @@ public class ResourceManager {
 
     private static Clip loadClip(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         InputStream in = Objects.requireNonNull(
-                GameWorld.class.getClassLoader().getResourceAsStream("sounds/" + path),
-                "Could not find " + path);
+                ResourceManager.class.getClassLoader().getResourceAsStream("sounds/" + path),
+                "could not find " + path);
         AudioInputStream audioIn = AudioSystem.getAudioInputStream(in);
         Clip clip = AudioSystem.getClip();
         clip.open(audioIn);
