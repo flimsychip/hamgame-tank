@@ -13,6 +13,8 @@ public class Tank extends GameObject {
     public enum Direction {UP, DOWN, LEFT, RIGHT, SHOOT}
     private final EnumSet<Direction> keysPressed = EnumSet.noneOf(Direction.class);
 
+    private float sx;
+    private float sy;
     private float vx;
     private float vy;
 
@@ -27,9 +29,17 @@ public class Tank extends GameObject {
         this.angle = angle;
     }
 
+    public float getX() { return this.x; }
+
+    public float getY() { return this.y; }
+
     void setX(float x){ this.x = x; }
 
-    void setY(float y) { this. y = y;}
+    void setY(float y) { this.y = y;}
+
+    public float getScreenX() { return this.sx; }
+
+    public float getScreenY() { return this.sy; }
 
     public void pressed(Direction dir) {
         keysPressed.add(dir);
@@ -52,6 +62,7 @@ public class Tank extends GameObject {
         if (this.keysPressed.contains(Direction.RIGHT)) {
             this.rotateRight();
         }
+        centerScreen();
     }
 
     private void rotateLeft() {
@@ -63,8 +74,8 @@ public class Tank extends GameObject {
     }
 
     private void moveBackwards() {
-        vx =  Math.round(R * Math.cos(Math.toRadians(angle)));
-        vy =  Math.round(R * Math.sin(Math.toRadians(angle)));
+        vx = Math.round(R * Math.cos(Math.toRadians(angle)));
+        vy = Math.round(R * Math.sin(Math.toRadians(angle)));
         x -= vx;
         y -= vy;
         checkBorder();
@@ -78,20 +89,53 @@ public class Tank extends GameObject {
         checkBorder();
     }
 
-    private void checkBorder() {
-        if (x < 30) {
-            x = 30;
-        }
-        if (x >= GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X) {
-            x = GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X;
-        }
-        if (y < 30) {
-            y = 30;
-        }
-        if (y >= GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y) {
-            y = GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y;
-        }
+    private float boundsCheck(float value, float min, float max) {
+        return Math.max(min, Math.min(max, value));
     }
+
+    private void centerScreen() {
+        this.sx = boundsCheck(this.x - GameConstants.GAME_SCREEN_WIDTH / 4f, 0, GameConstants.WORLD_WIDTH - GameConstants.GAME_SCREEN_WIDTH / 2f);
+        this.sy = boundsCheck(this.y - GameConstants.GAME_SCREEN_HEIGHT / 2f, 0, GameConstants.WORLD_HEIGHT - GameConstants.GAME_SCREEN_HEIGHT);
+    }
+
+    private void checkBorder() {
+        this.x = boundsCheck(this.x, 30, GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X);
+        this.y = boundsCheck(this.y, 30, GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y);
+    }
+
+    // this is to help fix my jitter bug
+
+//    private void centerScreen() {
+//        this.sx = this.x - GameConstants.GAME_SCREEN_WIDTH / 4f;
+//        this.sy = this.y - GameConstants.GAME_SCREEN_HEIGHT / 2f;
+//        if(this.sx < 0) {
+//            this.sx = 0;
+//        }
+//        if(this.sx > GameConstants.WORLD_WIDTH - GameConstants.GAME_SCREEN_WIDTH / 2f) {
+//            this.sx = GameConstants.WORLD_WIDTH - GameConstants.GAME_SCREEN_WIDTH / 2f;
+//        }
+//        if(this.sy < 0) {
+//            this.sy = 0;
+//        }
+//        if(this.sy > GameConstants.WORLD_HEIGHT - GameConstants.GAME_SCREEN_HEIGHT) {
+//            this.sy = GameConstants.WORLD_HEIGHT - GameConstants.GAME_SCREEN_HEIGHT;
+//        }
+//    }
+//
+//    private void checkBorder() {
+//        if (x < 30) {
+//            x = 30;
+//        }
+//        if (x >= GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X) {
+//            x = GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X;
+//        }
+//        if (y < 30) {
+//            y = 30;
+//        }
+//        if (y >= GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y) {
+//            y = GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y;
+//        }
+//    }
 
     public void drawOnto(Graphics g) {
         AffineTransform rotation = AffineTransform.getTranslateInstance(x, y);

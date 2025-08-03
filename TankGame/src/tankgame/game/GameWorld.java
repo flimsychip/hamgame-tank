@@ -8,6 +8,7 @@ import tankgame.util.ResourceManager;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
@@ -70,22 +71,70 @@ public class GameWorld extends JPanel implements Runnable {
         this.objs.add(t2);
     }
 
+    private void paintBg(Graphics g) {
+        BufferedImage bg = ResourceManager.getSprite("bg");
+        for(int x = 0; x < GameConstants.WORLD_WIDTH; x += bg.getWidth()) {
+            for(int y = 0; y < GameConstants.WORLD_HEIGHT; y += bg.getHeight()) {
+                g.drawImage(bg, x, y, null);
+            }
+        }
+    }
+
+    private void buildMinimap(Graphics2D g) {
+        double scale = 0.15;
+        double scaledW = GameConstants.WORLD_WIDTH * scale;
+        double scaledH = GameConstants.WORLD_HEIGHT * scale;
+        double sx = GameConstants.GAME_SCREEN_WIDTH / 2f - scaledW / 2f;
+        double sy = GameConstants.GAME_SCREEN_HEIGHT - scaledH - 35;
+
+        // tank under map check
+        int t1x = (int) (t1.getX() - t1.getScreenX());
+        int t1y = (int) (t1.getY() - t1.getScreenY());
+        int t2x = (int) (t2.getX() - t2.getScreenX() + GameConstants.GAME_SCREEN_WIDTH / 2f);
+        int t2y = (int) (t2.getY() - t2.getScreenY());
+        Rectangle minimapBounds = new Rectangle((int) sx, (int) sy, (int)(scaledW), (int)(scaledH));
+        if(minimapBounds.contains(t1x, t1y) || minimapBounds.contains(t2x, t2y)) {
+            g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.6f));
+        } else {
+            g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+        }
+
+        AffineTransform mmTransform = AffineTransform.getTranslateInstance(sx, sy);
+        mmTransform.scale(scale, scale);
+        BufferedImage minimap = this.world.getSubimage(0, 0, GameConstants.WORLD_WIDTH, GameConstants.WORLD_HEIGHT);
+
+        g.drawImage(minimap, mmTransform, null);
+        g.setColor(Color.WHITE);
+        g.setStroke(new BasicStroke(2));
+        g.drawRect((int) sx, (int) sy, (int) (scaledW), (int) (scaledH));
+    }
+
+    private void buildSplitScreen(Graphics g) {
+        BufferedImage left = this.world.getSubimage((int) this.t1.getScreenX(),
+                (int) this.t1.getScreenY(),
+                GameConstants.GAME_SCREEN_WIDTH / 2,
+                GameConstants.GAME_SCREEN_HEIGHT);
+        g.drawImage(left, 0, 0, null);
+
+        BufferedImage right = this.world.getSubimage((int) this.t2.getScreenX(),
+                (int) this.t2.getScreenY(),
+                GameConstants.GAME_SCREEN_WIDTH / 2,
+                GameConstants.GAME_SCREEN_HEIGHT);
+        g.drawImage(right, GameConstants.GAME_SCREEN_WIDTH / 2, 0, null);
+    }
+
     @Override
     public void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHints(GameConstants.RENDER_HINTS);
 
         Graphics2D buffer = this.world.createGraphics();
-        BufferedImage bg = ResourceManager.getSprite("bg");
-        for(int y = 0; y < GameConstants.WORLD_HEIGHT; y += bg.getHeight()) {
-            for(int x = 0; x < GameConstants.WORLD_WIDTH; x += bg.getWidth()) {
-                buffer.drawImage(bg, x, y, null);
-            }
-        }
+        paintBg(buffer);
         for(GameObject obj : objs) {
             obj.drawOnto(buffer);
         }
 
-        g2.drawImage(this.world, 0, 0, null);
+        buildSplitScreen(g2);
+        buildMinimap(g2);
     }
 }
