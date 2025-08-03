@@ -63,12 +63,12 @@ public class GameWorld extends JPanel implements Runnable {
                 BufferedImage.TYPE_INT_RGB);
         this.objs = MapLoader.loadObjs("map1");
 
-        t1 = new Tank(300, 300, 0, 0, (short) 0, ResourceManager.getSprite("tank1"));
-        t2 = new Tank(300, 400, 0, 0, (short) 0, ResourceManager.getSprite("tank2"));
-        this.lf.getJf().addKeyListener(new TankControl(t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D));
-        this.lf.getJf().addKeyListener(new TankControl(t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT));
-        this.objs.add(t1);
-        this.objs.add(t2);
+        this.t1 = new Tank(300, 300, 0, 0, (short) 0, ResourceManager.getSprite("tank1"));
+        this.t2 = new Tank(300, 400, 0, 0, (short) 0, ResourceManager.getSprite("tank2"));
+        this.lf.getJf().addKeyListener(new TankControl(this.t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE));
+        this.lf.getJf().addKeyListener(new TankControl(this.t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT, KeyEvent.VK_CONTROL));
+        this.objs.add(this.t1);
+        this.objs.add(this.t2);
     }
 
     private void paintBg(Graphics g) {
@@ -115,6 +115,9 @@ public class GameWorld extends JPanel implements Runnable {
                 GameConstants.GAME_SCREEN_WIDTH / 2,
                 GameConstants.GAME_SCREEN_HEIGHT);
         g.drawImage(left, 0, 0, null);
+
+        g.setColor(Color.WHITE);
+        g.fillRect(GameConstants.GAME_SCREEN_WIDTH / 2 - 2, 0, 4, GameConstants.GAME_SCREEN_HEIGHT);
 
         BufferedImage right = this.world.getSubimage((int) this.t2.getScreenX(),
                 (int) this.t2.getScreenY(),

@@ -1,14 +1,18 @@
 package tankgame.game;
 
 import tankgame.GameConstants;
+import tankgame.util.ResourceManager;
+
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.List;
 
 public class Tank extends GameObject {
-    private static final float TANK_DIST_FROM_EDGE_X = 85;
-    private static final float TANK_DIST_FROM_EDGE_Y = 75;
+    private static final float TANK_DIST_FROM_EDGE_X = 75;
+    private static final float TANK_DIST_FROM_EDGE_Y = 90;
     
     public enum Direction {UP, DOWN, LEFT, RIGHT, SHOOT}
     private final EnumSet<Direction> keysPressed = EnumSet.noneOf(Direction.class);
@@ -22,20 +26,16 @@ public class Tank extends GameObject {
     private float R = 3;
     private float ROTATIONSPEED = 2.0f;
 
-    Tank(float x, float y, float vx, float vy, float angle, BufferedImage img) {
+    private List<Projectile> projectiles = new ArrayList<>();
+    private long lastShot = 0;
+    private int cd = 1000;
+
+    protected Tank(float x, float y, float vx, float vy, float angle, BufferedImage img) {
         super(x, y, img);
         this.vx = vx;
         this.vy = vy;
         this.angle = angle;
     }
-
-    public float getX() { return this.x; }
-
-    public float getY() { return this.y; }
-
-    void setX(float x){ this.x = x; }
-
-    void setY(float y) { this.y = y;}
 
     public float getScreenX() { return this.sx; }
 
@@ -50,18 +50,30 @@ public class Tank extends GameObject {
     }
 
     void update() {
-        if (this.keysPressed.contains(Direction.UP)) {
+        if(this.keysPressed.contains(Direction.UP)) {
             this.moveForwards();
         }
-        if (this.keysPressed.contains(Direction.DOWN)) {
+        if(this.keysPressed.contains(Direction.DOWN)) {
             this.moveBackwards();
         }
-        if (this.keysPressed.contains(Direction.LEFT)) {
+        if(this.keysPressed.contains(Direction.LEFT)) {
             this.rotateLeft();
         }
-        if (this.keysPressed.contains(Direction.RIGHT)) {
+        if(this.keysPressed.contains(Direction.RIGHT)) {
             this.rotateRight();
         }
+        if(this.keysPressed.contains(Direction.SHOOT) && System.currentTimeMillis() > this.lastShot + this.cd) {
+            this.lastShot = System.currentTimeMillis();
+            Projectile p = new Projectile((int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
+            this.projectiles.add(p);
+        }
+
+        // removeif to avoid issues with concurrent modification
+        this.projectiles.removeIf(p -> {
+            p.update();
+            return p.outOfBounds();
+        });
+
         centerScreen();
     }
 
@@ -137,10 +149,15 @@ public class Tank extends GameObject {
 //        }
 //    }
 
+    @Override
     public void drawOnto(Graphics g) {
         AffineTransform rotation = AffineTransform.getTranslateInstance(x, y);
         rotation.rotate(Math.toRadians(angle), this.img.getWidth() / 2.0, this.img.getHeight() / 2.0);
         Graphics2D g2d = (Graphics2D) g;
         g2d.drawImage(this.img, rotation, null);
+
+        for(Projectile p : this.projectiles) {
+            p.drawOnto(g);
+        }
     }
 }

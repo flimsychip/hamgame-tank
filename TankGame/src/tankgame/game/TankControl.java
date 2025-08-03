@@ -10,13 +10,15 @@ public class TankControl implements KeyListener {
     private int down;
     private int right;
     private int left;
+    private int shoot;
 
-    public TankControl(Tank tank, int up, int down, int left, int right) {
+    public TankControl(Tank tank, int up, int down, int left, int right, int shoot) {
         this.tank = tank;
         this.up = up;
         this.down = down;
         this.right = right;
         this.left = left;
+        this.shoot = shoot;
     }
 
     @Override
@@ -35,6 +37,8 @@ public class TankControl implements KeyListener {
             this.tank.pressed(Tank.Direction.LEFT);
         if (keyPressed == right)
             this.tank.pressed(Tank.Direction.RIGHT);
+        if (keyPressed == shoot)
+            this.tank.pressed(Tank.Direction.SHOOT);
     }
 
     @Override
@@ -48,5 +52,7 @@ public class TankControl implements KeyListener {
             this.tank.released(Tank.Direction.LEFT);
         if (keyReleased == right)
             this.tank.released(Tank.Direction.RIGHT);
+        if (keyReleased == shoot)
+            this.tank.released(Tank.Direction.SHOOT);
     }
 }

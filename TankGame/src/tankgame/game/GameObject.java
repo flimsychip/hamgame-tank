@@ -24,6 +24,10 @@ public abstract class GameObject {
         };
     }
 
+    public float getX() { return this.x; }
+
+    public float getY() { return this.y; }
+
     public void drawOnto(Graphics g) {
         g.drawImage(this.img, (int) this.x, (int) this.y, null);
     }
