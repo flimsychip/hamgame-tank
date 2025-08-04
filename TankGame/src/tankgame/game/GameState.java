@@ -52,7 +52,7 @@ public class GameState {
         }
     }
 
-    public void updateState() {
+    public boolean updateState() {
         // update movables
         for(Movable m : this.movables) {
             m.update(this);
@@ -74,6 +74,7 @@ public class GameState {
         while(IT.hasNext()) {
             BreakableObject b = IT.next();
             if(b.isDestroyed()) {
+                if(b instanceof Tank) { return false; }
                 this.toRemove.add(b);
             }
         }
@@ -83,6 +84,8 @@ public class GameState {
         this.movables.removeIf(m -> this.toRemove.contains(m));
         this.breakables.removeIf(b -> this.toRemove.contains(b));
         this.toRemove.clear();
+
+        return true;
     }
 
     // copy to avoid concurrent modification

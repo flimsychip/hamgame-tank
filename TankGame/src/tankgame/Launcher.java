@@ -26,6 +26,7 @@ public class Launcher {
      * called the event dispatch thread.
      */
     private GameWorld gamePanel;
+    private EndGamePanel endPanel;
     /*
      * JFrame used to store our main panel. We will also attach all event
      * listeners to this JFrame.
@@ -52,12 +53,11 @@ public class Launcher {
          */
         JPanel startPanel = new StartMenuPanel(this); // create a new start panel
         this.gamePanel = new GameWorld(this); // create a new game panel
-        this.gamePanel.InitializeGame(); // initialize game, but DO NOT start game
         /*
          * end panel is used to show the end game panel. it will contain
          * two buttons restart and exit.
          */
-        JPanel endPanel = new EndGamePanel(this);
+        this.endPanel = new EndGamePanel(this);
         cl = new CardLayout(); // creating a new CardLayout Panel
         this.mainPanel.setLayout(cl); // set the layout of the main panel to our card layout
         this.mainPanel.add(startPanel, "start"); // add the start panel to the main panel
@@ -68,6 +68,10 @@ public class Launcher {
         this.setFrame("start"); // set the current panel to start panel
     }
 
+    public void setWinner(int winner) {
+        this.endPanel.setWinner(winner);
+    }
+
     /**
      * Changes current frame in card layout
      * @param type which frame to switch the card layout to
@@ -75,24 +79,21 @@ public class Launcher {
     public void setFrame(String type) {
         this.jf.setVisible(false); // hide the JFrame
         switch (type) {
-            case "start" -> {
+            case "start" ->
                 this.jf.setSize(GameConstants.START_MENU_SCREEN_WIDTH, GameConstants.START_MENU_SCREEN_HEIGHT);
-            }
             case "game" -> {
                 this.jf.setSize(GameConstants.GAME_SCREEN_WIDTH, GameConstants.GAME_SCREEN_HEIGHT);
                 (new Thread(this.gamePanel)).start();
             }
-            case "end" -> {
+            case "end" ->
                 this.jf.setSize(GameConstants.END_MENU_SCREEN_WIDTH, GameConstants.END_MENU_SCREEN_HEIGHT);
-
-            }
         }
         this.cl.show(mainPanel, type); // change current panel shown on main panel tp the panel denoted by type.
         this.jf.setVisible(true); // show the JFrame
     }
 
     public JFrame getJf() {
-        return jf;
+        return this.jf;
     }
 
     /**

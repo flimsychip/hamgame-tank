@@ -2,6 +2,9 @@ menu : menu/title.png
 tank1 : tank/tank1.png
 tank2 : tank/tank2.png
 projectile : bullet/rocket2.png
+fullheart : tank/heartfull.png
+halfheart : tank/hearthalf.png
+emptyheart : tank/heartempty.png
 bg : floor/bg.bmp
 unbreakable : wall/wall1.png
 breakable : wall/wall2.png

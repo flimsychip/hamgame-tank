@@ -34,7 +34,7 @@ public class Tank extends BreakableObject implements Movable {
         super(x, y, img);
         this.ID = id;
         this.angle = angle;
-        this.health = 3;
+        this.health = 2;
     }
 
     protected int getID() { return this.ID; }
@@ -118,7 +118,7 @@ public class Tank extends BreakableObject implements Movable {
         this.health -= amount;
         if(this.health <= 0) {
             this.lives -= 1;
-            this.health = 3;
+            this.health = 2;
         }
     }
 
@@ -181,5 +181,14 @@ public class Tank extends BreakableObject implements Movable {
         rotation.rotate(Math.toRadians(angle), this.img.getWidth() / 2.0, this.img.getHeight() / 2.0);
         Graphics2D g2d = (Graphics2D) g;
         g2d.drawImage(this.img, rotation, null);
+        for(int i = 0; i < 3; i++) {
+            if(i == (this.lives - 1) && this.health == 1) {
+                g.drawImage(ResourceManager.getSprite("halfheart"), (int) this.x - 3 + (20 * i), (int) this.y - 20, null);
+            } else if(this.lives >= i + 1) {
+                g.drawImage(ResourceManager.getSprite("fullheart"), (int) this.x - 3 + (20 * i), (int) this.y - 20, null);
+            } else {
+                g.drawImage(ResourceManager.getSprite("emptyheart"), (int) this.x - 3 + (20 * i), (int) this.y - 20, null);
+            }
+        }
     }
 }

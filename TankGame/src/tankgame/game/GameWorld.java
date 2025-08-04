@@ -10,7 +10,6 @@ import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 
 public class GameWorld extends JPanel implements Runnable {
 
@@ -28,7 +27,7 @@ public class GameWorld extends JPanel implements Runnable {
      * Load all resources for Tank Wars Game. Set all Game Objects to their
      * initial state as well.
      */
-    public void InitializeGame() {
+    public void initializeGame() {
         this.world = new BufferedImage(GameConstants.WORLD_WIDTH,
                 GameConstants.WORLD_HEIGHT,
                 BufferedImage.TYPE_INT_RGB);
@@ -51,9 +50,9 @@ public class GameWorld extends JPanel implements Runnable {
 
     @Override
     public void run() {
+        this.initializeGame();
         try {
-            while(true) {
-                this.gameState.updateState();
+            while(this.gameState.updateState()) {
                 this.repaint();   // redraw game
                 /*
                  * Sleep for 1000/144 ms (~6.9ms). This is done to have our
@@ -61,9 +60,12 @@ public class GameWorld extends JPanel implements Runnable {
                 */
                 Thread.sleep(1000 / 144);
             }
-        } catch (InterruptedException ignored) {
+        } catch(InterruptedException ignored) {
             System.out.println(ignored);
         }
+        this.resetGame();
+        this.lf.setWinner(this.t2.isDestroyed() ? 1 : 2);
+        this.lf.setFrame("end");
     }
 
     private void paintBg(Graphics g) {
