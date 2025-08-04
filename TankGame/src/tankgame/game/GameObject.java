@@ -9,26 +9,30 @@ public abstract class GameObject {
     protected float x;
     protected float y;
     protected BufferedImage img;
+    protected Rectangle hitbox;
 
     protected GameObject(float x, float y, BufferedImage img) {
         this.x = x;
         this.y = y;
         this.img = img;
+        this.hitbox = new Rectangle((int) x, (int) y, img.getWidth(), img.getHeight());
     }
 
     public static GameObject newInstance(String type, int x, int y) {
         return switch(type) {
             case "1" -> new UnbreakableWall(x, y, ResourceManager.getSprite("unbreakable"));
-            case "2" -> new BreakableWall(x, y, ResourceManager.getSprite("unbreakable"));
+            case "2" -> new BreakableWall(x, y, 2, ResourceManager.getSprite("unbreakable"));
             default -> throw new IllegalArgumentException("unknown object type: " + type);
         };
     }
 
-    public float getX() { return this.x; }
+    protected float getX() { return this.x; }
 
-    public float getY() { return this.y; }
+    protected float getY() { return this.y; }
 
-    public void drawOnto(Graphics g) {
+    protected Rectangle getHitbox() { return this.hitbox.getBounds(); }
+
+    protected void drawOnto(Graphics g) {
         g.drawImage(this.img, (int) this.x, (int) this.y, null);
     }
 }

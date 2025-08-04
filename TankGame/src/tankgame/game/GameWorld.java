@@ -11,46 +11,17 @@ import java.awt.event.KeyEvent;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
-import java.util.List;
 
 public class GameWorld extends JPanel implements Runnable {
 
     private BufferedImage world;
     private Tank t1;
     private Tank t2;
-    private List<GameObject> objs = new ArrayList<>();
+    private GameState gameState = new GameState();
     private final Launcher lf;
 
-    /**
-     *
-     */
     public GameWorld(Launcher lf) {
         this.lf = lf;
-    }
-
-    @Override
-    public void run() {
-        try {
-            while (true) {
-                this.t1.update(); // update tank
-                this.t2.update();
-                this.repaint();   // redraw game
-                /*
-                 * Sleep for 1000/144 ms (~6.9ms). This is done to have our 
-                 * loop run at a fixed rate per/sec. 
-                */
-                Thread.sleep(1000 / 144);
-            }
-        } catch (InterruptedException ignored) {
-            System.out.println(ignored);
-        }
-    }
-
-    /**
-     * Reset game to its initial state.
-     */
-    public void resetGame() {
-        this.objs.clear();
     }
 
     /**
@@ -61,14 +32,38 @@ public class GameWorld extends JPanel implements Runnable {
         this.world = new BufferedImage(GameConstants.WORLD_WIDTH,
                 GameConstants.WORLD_HEIGHT,
                 BufferedImage.TYPE_INT_RGB);
-        this.objs = MapLoader.loadObjs("map1");
+        this.gameState.setObjList(MapLoader.loadObjs("map1"));
 
-        this.t1 = new Tank(300, 300, 0, 0, (short) 0, ResourceManager.getSprite("tank1"));
-        this.t2 = new Tank(300, 400, 0, 0, (short) 0, ResourceManager.getSprite("tank2"));
+        this.t1 = new Tank(1, 300, 300, 0, 3, ResourceManager.getSprite("tank1"));
+        this.t2 = new Tank(2, 300, 400, 0, 3, ResourceManager.getSprite("tank2"));
         this.lf.getJf().addKeyListener(new TankControl(this.t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE));
         this.lf.getJf().addKeyListener(new TankControl(this.t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT, KeyEvent.VK_CONTROL));
-        this.objs.add(this.t1);
-        this.objs.add(this.t2);
+        this.gameState.add(this.t1);
+        this.gameState.add(this.t2);
+    }
+
+    /**
+     * Reset game to its initial state.
+     */
+    public void resetGame() {
+        this.gameState.clear();
+    }
+
+    @Override
+    public void run() {
+        try {
+            while(true) {
+                this.gameState.updateState();
+                this.repaint();   // redraw game
+                /*
+                 * Sleep for 1000/144 ms (~6.9ms). This is done to have our
+                 * loop run at a fixed rate per/sec.
+                */
+                Thread.sleep(1000 / 144);
+            }
+        } catch (InterruptedException ignored) {
+            System.out.println(ignored);
+        }
     }
 
     private void paintBg(Graphics g) {
@@ -133,7 +128,8 @@ public class GameWorld extends JPanel implements Runnable {
 
         Graphics2D buffer = this.world.createGraphics();
         paintBg(buffer);
-        for(GameObject obj : objs) {
+        // copy to avoid concurrent modification
+        for(GameObject obj : new ArrayList<>(this.gameState.getObjList())) {
             obj.drawOnto(buffer);
         }
 

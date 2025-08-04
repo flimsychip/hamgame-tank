@@ -6,11 +6,9 @@ import tankgame.util.ResourceManager;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 import java.util.EnumSet;
-import java.util.List;
 
-public class Tank extends GameObject {
+public class Tank extends BreakableObject implements Movable {
     private static final float TANK_DIST_FROM_EDGE_X = 75;
     private static final float TANK_DIST_FROM_EDGE_Y = 90;
     
@@ -26,14 +24,13 @@ public class Tank extends GameObject {
     private float R = 3;
     private float ROTATIONSPEED = 2.0f;
 
-    private List<Projectile> projectiles = new ArrayList<>();
     private long lastShot = 0;
-    private int cd = 1000;
+    private int cd = 300;
+    private int ID;
 
-    protected Tank(float x, float y, float vx, float vy, float angle, BufferedImage img) {
-        super(x, y, img);
-        this.vx = vx;
-        this.vy = vy;
+    protected Tank(int id, float x, float y, float angle, int health, BufferedImage img) {
+        super(x, y, health, img);
+        this.ID = id;
         this.angle = angle;
     }
 
@@ -49,7 +46,8 @@ public class Tank extends GameObject {
         keysPressed.remove(dir);
     }
 
-    void update() {
+    @Override
+    public void update(GameState state) {
         if(this.keysPressed.contains(Direction.UP)) {
             this.moveForwards();
         }
@@ -62,19 +60,15 @@ public class Tank extends GameObject {
         if(this.keysPressed.contains(Direction.RIGHT)) {
             this.rotateRight();
         }
+
+        this.hitbox.setLocation((int) this.x, (int) this.y);
+        centerScreen();
+
         if(this.keysPressed.contains(Direction.SHOOT) && System.currentTimeMillis() > this.lastShot + this.cd) {
             this.lastShot = System.currentTimeMillis();
-            Projectile p = new Projectile((int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
-            this.projectiles.add(p);
+            Projectile p = new Projectile(this.ID, (int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
+            state.add(p);
         }
-
-        // removeif to avoid issues with concurrent modification
-        this.projectiles.removeIf(p -> {
-            p.update();
-            return p.outOfBounds();
-        });
-
-        centerScreen();
     }
 
     private void rotateLeft() {
@@ -155,9 +149,5 @@ public class Tank extends GameObject {
         rotation.rotate(Math.toRadians(angle), this.img.getWidth() / 2.0, this.img.getHeight() / 2.0);
         Graphics2D g2d = (Graphics2D) g;
         g2d.drawImage(this.img, rotation, null);
-
-        for(Projectile p : this.projectiles) {
-            p.drawOnto(g);
-        }
     }
 }
