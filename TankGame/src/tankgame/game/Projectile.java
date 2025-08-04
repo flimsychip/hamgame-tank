@@ -31,6 +31,16 @@ public class Projectile extends GameObject implements Movable {
     }
 
     @Override
+    protected void handleCollision(GameObject by, GameState state) {
+        if(by instanceof Tank t && t.getID() == this.ownerID) { return; }
+
+        state.remove(this);
+        if(by instanceof BreakableObject b) {
+            b.damage(1);
+        }
+    }
+
+    @Override
     protected void drawOnto(Graphics g) {
         AffineTransform rotation = AffineTransform.getTranslateInstance(x, y);
         rotation.rotate(Math.toRadians(angle), this.img.getWidth() / 2.0, this.img.getHeight() / 2.0);

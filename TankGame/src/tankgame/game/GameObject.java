@@ -21,7 +21,7 @@ public abstract class GameObject {
     public static GameObject newInstance(String type, int x, int y) {
         return switch(type) {
             case "1" -> new UnbreakableWall(x, y, ResourceManager.getSprite("unbreakable"));
-            case "2" -> new BreakableWall(x, y, 2, ResourceManager.getSprite("unbreakable"));
+            case "2" -> new BreakableWall(x, y, ResourceManager.getSprite("breakable"));
             default -> throw new IllegalArgumentException("unknown object type: " + type);
         };
     }
@@ -31,6 +31,8 @@ public abstract class GameObject {
     protected float getY() { return this.y; }
 
     protected Rectangle getHitbox() { return this.hitbox.getBounds(); }
+
+    protected abstract void handleCollision(GameObject by, GameState state);
 
     protected void drawOnto(Graphics g) {
         g.drawImage(this.img, (int) this.x, (int) this.y, null);

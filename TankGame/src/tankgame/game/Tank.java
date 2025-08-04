@@ -26,17 +26,22 @@ public class Tank extends BreakableObject implements Movable {
 
     private long lastShot = 0;
     private int cd = 300;
-    private int ID;
 
-    protected Tank(int id, float x, float y, float angle, int health, BufferedImage img) {
-        super(x, y, health, img);
+    private int ID;
+    private int lives = 3;
+
+    protected Tank(int id, float x, float y, float angle, BufferedImage img) {
+        super(x, y, img);
         this.ID = id;
         this.angle = angle;
+        this.health = 3;
     }
 
-    public float getScreenX() { return this.sx; }
+    protected int getID() { return this.ID; }
 
-    public float getScreenY() { return this.sy; }
+    protected float getScreenX() { return this.sx; }
+
+    protected float getScreenY() { return this.sy; }
 
     public void pressed(Direction dir) {
         keysPressed.add(dir);
@@ -80,19 +85,46 @@ public class Tank extends BreakableObject implements Movable {
     }
 
     private void moveBackwards() {
-        vx = Math.round(R * Math.cos(Math.toRadians(angle)));
-        vy = Math.round(R * Math.sin(Math.toRadians(angle)));
-        x -= vx;
-        y -= vy;
+        this.vx = Math.round(this.R * Math.cos(Math.toRadians(this.angle)));
+        this.vy = Math.round(this.R * Math.sin(Math.toRadians(this.angle)));
+        this.x -= this.vx;
+        this.y -= this.vy;
         checkBorder();
     }
 
     private void moveForwards() {
-        vx = Math.round(R * Math.cos(Math.toRadians(angle)));
-        vy = Math.round(R * Math.sin(Math.toRadians(angle)));
-        x += vx;
-        y += vy;
+        this.vx = Math.round(this.R * Math.cos(Math.toRadians(this.angle)));
+        this.vy = Math.round(this.R * Math.sin(Math.toRadians(this.angle)));
+        this.x += this.vx;
+        this.y += this.vy;
         checkBorder();
+    }
+
+    @Override
+    protected void handleCollision(GameObject by, GameState state) {
+        if(by instanceof Projectile p && p.getOwnerID() == this.ID) { return; }
+
+        if(this.keysPressed.contains(Direction.UP)) {
+            this.x -= this.vx;
+            this.y -= this.vy;
+        } else if(this.keysPressed.contains(Direction.DOWN)) {
+            this.x += this.vx;
+            this.y += this.vy;
+        }
+    }
+
+    @Override
+    protected void damage(int amount) {
+        this.health -= amount;
+        if(this.health <= 0) {
+            this.lives -= 1;
+            this.health = 3;
+        }
+    }
+
+    @Override
+    protected boolean isDestroyed() {
+        return this.lives <= 0;
     }
 
     private float boundsCheck(float value, float min, float max) {

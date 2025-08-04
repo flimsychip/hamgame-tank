@@ -34,8 +34,8 @@ public class GameWorld extends JPanel implements Runnable {
                 BufferedImage.TYPE_INT_RGB);
         this.gameState.setObjList(MapLoader.loadObjs("map1"));
 
-        this.t1 = new Tank(1, 300, 300, 0, 3, ResourceManager.getSprite("tank1"));
-        this.t2 = new Tank(2, 300, 400, 0, 3, ResourceManager.getSprite("tank2"));
+        this.t1 = new Tank(1, 300, 300, 0, ResourceManager.getSprite("tank1"));
+        this.t2 = new Tank(2, 300, 400, 0, ResourceManager.getSprite("tank2"));
         this.lf.getJf().addKeyListener(new TankControl(this.t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE));
         this.lf.getJf().addKeyListener(new TankControl(this.t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT, KeyEvent.VK_CONTROL));
         this.gameState.add(this.t1);
@@ -128,10 +128,7 @@ public class GameWorld extends JPanel implements Runnable {
 
         Graphics2D buffer = this.world.createGraphics();
         paintBg(buffer);
-        // copy to avoid concurrent modification
-        for(GameObject obj : new ArrayList<>(this.gameState.getObjList())) {
-            obj.drawOnto(buffer);
-        }
+        this.gameState.drawState(buffer);
 
         buildSplitScreen(g2);
         buildMinimap(g2);
