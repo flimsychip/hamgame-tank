@@ -68,7 +68,7 @@ public class Launcher {
         this.setFrame("start"); // set the current panel to start panel
     }
 
-    public void setWinner(int winner) {
+    public void setWinner(String winner) {
         this.endPanel.setWinner(winner);
     }
 

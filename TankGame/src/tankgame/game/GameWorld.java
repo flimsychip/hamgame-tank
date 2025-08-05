@@ -36,7 +36,7 @@ public class GameWorld extends JPanel implements Runnable {
         this.gameState.setObjList(MapLoader.loadObjs("map1"));
 
         this.t1 = new Tank(1, 300, 300, 0, ResourceManager.getSprite("tank1"));
-        this.t2 = new Tank(2, 300, 400, 0, ResourceManager.getSprite("tank2"));
+        this.t2 = new Tank(2, 1700, 1200, 180, ResourceManager.getSprite("tank2"));
         this.lf.getJf().addKeyListener(new TankControl(this.t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE));
         this.lf.getJf().addKeyListener(new TankControl(this.t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT, KeyEvent.VK_CONTROL));
         this.gameState.add(this.t1);
@@ -64,8 +64,9 @@ public class GameWorld extends JPanel implements Runnable {
         } catch(InterruptedException ignored) {
             System.out.println(ignored);
         }
+        // this is hardcoded because im too lazy to change the tank/projectile IDs to strings
+        this.lf.setWinner(this.t2.isDestroyed() ? "grey" : "brown");
         this.resetGame();
-        this.lf.setWinner(this.t2.isDestroyed() ? 1 : 2);
         this.lf.setFrame("end");
     }
 

@@ -23,8 +23,8 @@ public class Tank extends BreakableObject implements Movable {
     private float vy;
 
     private float angle;
-    private float R = 3;
-    private float ROTATIONSPEED = 2.0f;
+    private float R = 2;
+    private float ROTATIONSPEED = 1.5f;
 
     private long lastShot = 0;
     private int cd = 300;
@@ -131,6 +131,9 @@ public class Tank extends BreakableObject implements Movable {
         if(this.health <= 0) {
             this.lives -= 1;
             this.health = 2;
+            this.x = (float) Math.random() * 1800;
+            this.y = (float) Math.random() * 1300;
+            this.angle = 270;
         }
     }
 

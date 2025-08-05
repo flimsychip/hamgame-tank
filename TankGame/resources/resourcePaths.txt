@@ -1,13 +1,13 @@
 menu : menu/title.png
-tank1 : tank/tank1.png
-tank2 : tank/tank2.png
-projectile : bullet/rocket2.png
+tank1 : tank/hammy1.png
+tank2 : tank/hammy2.png
+projectile : bullet/sunflowerseed.png
 fullheart : tank/heartfull.png
 halfheart : tank/hearthalf.png
 emptyheart : tank/heartempty.png
-bg : floor/bg.bmp
-unbreakable : wall/wall1.png
-breakable : wall/wall2.png
+bg : floor/wood.png
+unbreakable : wall/crate1.png
+breakable : wall/crate2.png
 end sprites
 
 shot : bulletshoot

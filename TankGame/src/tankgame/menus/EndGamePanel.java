@@ -21,7 +21,7 @@ public class EndGamePanel extends JPanel {
 
         this.winner.setForeground(Color.WHITE);
         this.winner.setFont(new Font("Courier New", Font.BOLD, 24));
-        this.winner.setBounds(150, 250, 250, 50);
+        this.winner.setBounds(150, 250, 300, 50);
 
         JButton start = new JButton("Restart Game");
         start.setFont(new Font("Courier New", Font.BOLD, 24));
@@ -38,8 +38,8 @@ public class EndGamePanel extends JPanel {
         this.add(exit);
     }
 
-    public void setWinner(int winner) {
-        this.winner.setText("winner: tank " + winner);
+    public void setWinner(String winner) {
+        this.winner.setText("winner: " + winner + " hammy");
     }
 
     @Override
