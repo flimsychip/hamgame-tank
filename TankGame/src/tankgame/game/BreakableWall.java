@@ -1,5 +1,7 @@
 package tankgame.game;
 
+import tankgame.util.ResourceManager;
+
 import java.awt.image.BufferedImage;
 
 public class BreakableWall extends BreakableObject {
@@ -9,5 +11,9 @@ public class BreakableWall extends BreakableObject {
     }
 
     @Override
-    protected void handleCollision(GameObject hit, GameState state) {}
+    protected void handleCollision(GameObject hit, GameState state) {
+        if(this.isDestroyed()) {
+            ResourceManager.getSound("wallcrumble").play(0.4f);
+        }
+    }
 }

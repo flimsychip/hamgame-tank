@@ -1,6 +1,7 @@
 package tankgame.game;
 
 import tankgame.GameConstants;
+import tankgame.util.ResourceManager;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
@@ -34,9 +35,11 @@ public class Projectile extends GameObject implements Movable {
     protected void handleCollision(GameObject by, GameState state) {
         if(by instanceof Tank t && t.getID() == this.ownerID) { return; }
 
+        ResourceManager.getSound("bullethit").play(0.2f);
         state.remove(this);
         if(by instanceof BreakableObject b) {
             b.damage(1);
+            b.handleCollision(this, state);
         }
     }
 

@@ -12,4 +12,8 @@ end sprites
 
 end anims
 
+bg : Music.mid
+shot : shotfiring.wav
+bullethit : bullet.wav
+wallcrumble : explosion.wav
 end sounds

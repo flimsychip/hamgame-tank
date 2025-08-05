@@ -4,6 +4,7 @@ import tankgame.GameConstants;
 import tankgame.Launcher;
 import tankgame.util.MapLoader;
 import tankgame.util.ResourceManager;
+import tankgame.util.Sound;
 
 import javax.swing.*;
 import java.awt.*;
@@ -28,6 +29,7 @@ public class GameWorld extends JPanel implements Runnable {
      * initial state as well.
      */
     public void initializeGame() {
+//        ResourceManager.getSound("bg").loopCont();
         this.world = new BufferedImage(GameConstants.WORLD_WIDTH,
                 GameConstants.WORLD_HEIGHT,
                 BufferedImage.TYPE_INT_RGB);

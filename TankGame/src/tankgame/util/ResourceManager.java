@@ -10,8 +10,8 @@ import java.util.Map;
 public class ResourceManager {
     private static ResourceManager instance;
     private static final Map<String, BufferedImage> sprites = new HashMap<>();
-    private static final Map<String, Clip> sounds = new HashMap<>();
     private static final Map<String, List<BufferedImage>> anims = new HashMap<>();
+    private static final Map<String, Sound> sounds = new HashMap<>();
 
     /*
      * note class loaders read files from the out folder (build folder in Netbeans) and not the
@@ -66,14 +66,15 @@ public class ResourceManager {
         }
     }
 
-    private static Clip loadClip(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
+    private static Sound loadSound(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
         InputStream in = Objects.requireNonNull(
                 ResourceManager.class.getClassLoader().getResourceAsStream("sounds/" + path),
                 "could not find " + path);
         AudioInputStream audioIn = AudioSystem.getAudioInputStream(in);
-        Clip clip = AudioSystem.getClip();
-        clip.open(audioIn);
-        return clip;
+        byte[] audioData = audioIn.readAllBytes();
+        Clip c = AudioSystem.getClip();
+        c.open(audioIn);
+        return new Sound(c, audioData);
     }
 
     private static void loadSounds(Scanner scan) {
@@ -84,7 +85,7 @@ public class ResourceManager {
             String key = parts[0].trim();
             String path = parts[1].trim();
             try {
-                ResourceManager.sounds.put(key, loadClip(path));
+                ResourceManager.sounds.put(key, loadSound(path));
             } catch(IOException | UnsupportedAudioFileException | LineUnavailableException e) {
                 throw new RuntimeException(e);
             }
@@ -118,7 +119,7 @@ public class ResourceManager {
         return ResourceManager.anims.get(name);
     }
 
-    public static Clip getSound(String name) {
+    public static Sound getSound(String name) {
         if(!ResourceManager.sounds.containsKey(name)) {
             throw new IllegalArgumentException("key not found: " + name);
         }

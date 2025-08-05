@@ -73,6 +73,7 @@ public class Tank extends BreakableObject implements Movable {
             this.lastShot = System.currentTimeMillis();
             Projectile p = new Projectile(this.ID, (int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
             state.add(p);
+            ResourceManager.getSound("shot").play(0.2f);
         }
     }
 
