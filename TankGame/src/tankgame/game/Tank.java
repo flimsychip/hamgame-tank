@@ -1,10 +1,12 @@
 package tankgame.game;
 
 import tankgame.GameConstants;
+import tankgame.util.Animation;
 import tankgame.util.ResourceManager;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.EnumSet;
 
@@ -43,6 +45,10 @@ public class Tank extends BreakableObject implements Movable {
 
     protected float getScreenY() { return this.sy; }
 
+    private float getBarrelX() { return (float) (25 * Math.cos(Math.toRadians(this.angle))); }
+
+    private float getBarrelY() { return (float) (25 * Math.sin(Math.toRadians(this.angle))); }
+
     public void pressed(Direction dir) {
         keysPressed.add(dir);
     }
@@ -73,7 +79,12 @@ public class Tank extends BreakableObject implements Movable {
             this.lastShot = System.currentTimeMillis();
             Projectile p = new Projectile(this.ID, (int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
             state.add(p);
-            ResourceManager.getSound("shot").play(0.2f);
+            ResourceManager.getSound("shot").play(0.4f);
+            state.add(new Animation(() -> new Point2D.Float(
+                    this.x + this.img.getWidth() / 2f + this.getBarrelX(),
+                    this.y + this.img.getHeight() / 2f + this.getBarrelY()
+                    ),
+                    ResourceManager.getAnim("shot")));
         }
     }
 

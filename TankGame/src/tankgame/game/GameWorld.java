@@ -52,7 +52,6 @@ public class GameWorld extends JPanel implements Runnable {
 
     @Override
     public void run() {
-        this.initializeGame();
         try {
             while(this.gameState.updateState()) {
                 this.repaint();   // redraw game

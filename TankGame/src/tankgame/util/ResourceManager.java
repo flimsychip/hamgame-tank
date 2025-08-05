@@ -39,7 +39,7 @@ public class ResourceManager {
     }
 
     private static List<BufferedImage> loadAnim(String path) throws IOException {
-        short num = 0;
+        short num = 1;
         List<BufferedImage> newAnim = new ArrayList<>();
 
         while(true) {

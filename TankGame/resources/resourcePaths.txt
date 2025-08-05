@@ -10,6 +10,8 @@ unbreakable : wall/wall1.png
 breakable : wall/wall2.png
 end sprites
 
+shot : bulletshoot
+wallcrumble : puffsmoke
 end anims
 
 bg : Music.mid

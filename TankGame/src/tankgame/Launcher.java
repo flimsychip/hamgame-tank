@@ -83,6 +83,7 @@ public class Launcher {
                 this.jf.setSize(GameConstants.START_MENU_SCREEN_WIDTH, GameConstants.START_MENU_SCREEN_HEIGHT);
             case "game" -> {
                 this.jf.setSize(GameConstants.GAME_SCREEN_WIDTH, GameConstants.GAME_SCREEN_HEIGHT);
+                this.gamePanel.initializeGame();
                 (new Thread(this.gamePanel)).start();
             }
             case "end" ->

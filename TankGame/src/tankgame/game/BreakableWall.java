@@ -1,7 +1,9 @@
 package tankgame.game;
 
+import tankgame.util.Animation;
 import tankgame.util.ResourceManager;
 
+import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 
 public class BreakableWall extends BreakableObject {
@@ -14,6 +16,8 @@ public class BreakableWall extends BreakableObject {
     protected void handleCollision(GameObject hit, GameState state) {
         if(this.isDestroyed()) {
             ResourceManager.getSound("wallcrumble").play(0.4f);
+            state.add(new Animation(() -> new Point2D.Float(this.x + 16, this.y + 16),
+                    ResourceManager.getAnim("wallcrumble")));
         }
     }
 }
