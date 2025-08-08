@@ -4,7 +4,6 @@ import tankgame.GameConstants;
 import tankgame.Launcher;
 import tankgame.util.MapLoader;
 import tankgame.util.ResourceManager;
-import tankgame.util.Sound;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,9 +14,9 @@ import java.awt.image.BufferedImage;
 public class GameWorld extends JPanel implements Runnable {
 
     private BufferedImage world;
-    private Tank t1;
-    private Tank t2;
     private GameState gameState = new GameState();
+    private Tank t1 = gameState.getT1();
+    private Tank t2 = gameState.getT2();
     private final Launcher lf;
 
     public GameWorld(Launcher lf) {
@@ -35,8 +34,6 @@ public class GameWorld extends JPanel implements Runnable {
                 BufferedImage.TYPE_INT_RGB);
         this.gameState.setObjList(MapLoader.loadObjs("map1"));
 
-        this.t1 = new Tank(1, 300, 300, 0, ResourceManager.getSprite("tank1"));
-        this.t2 = new Tank(2, 1700, 1200, 180, ResourceManager.getSprite("tank2"));
         this.lf.getJf().addKeyListener(new TankControl(this.t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE));
         this.lf.getJf().addKeyListener(new TankControl(this.t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT, KeyEvent.VK_CONTROL));
         this.gameState.add(this.t1);
@@ -136,5 +133,6 @@ public class GameWorld extends JPanel implements Runnable {
 
         buildSplitScreen(g2);
         buildMinimap(g2);
+        this.gameState.drawPowerups(g2);
     }
 }

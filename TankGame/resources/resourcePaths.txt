@@ -8,14 +8,20 @@ emptyheart : tank/heartempty.png
 bg : floor/wood.png
 unbreakable : wall/crate1.png
 breakable : wall/crate2.png
+speed : powerups/speed.png
+life : powerups/health.png
+spray : powerups/Shell.gif
+shield : powerups/shield.png
 end sprites
 
 shot : bulletshoot
 wallcrumble : puffsmoke
+powerup : powerpick
 end anims
 
 bg : Music.mid
 shot : shotfiring.wav
 bullethit : bullet.wav
 wallcrumble : explosion.wav
+powerup : pickup.wav
 end sounds

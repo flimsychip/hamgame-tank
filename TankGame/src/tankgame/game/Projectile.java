@@ -34,6 +34,7 @@ public class Projectile extends GameObject implements Movable {
     @Override
     protected void handleCollision(GameObject by, GameState state) {
         if(by instanceof Tank t && t.getID() == this.ownerID) { return; }
+        if(by instanceof Powerup) { return; }
 
         ResourceManager.getSound("bullethit").play(0.2f);
         state.remove(this);

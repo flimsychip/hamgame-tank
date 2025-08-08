@@ -8,7 +8,9 @@ import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.List;
 
 public class Tank extends BreakableObject implements Movable {
     private static final float TANK_DIST_FROM_EDGE_X = 75;
@@ -31,6 +33,7 @@ public class Tank extends BreakableObject implements Movable {
 
     private int ID;
     private int lives = 3;
+    private List<Powerup> activePowerups = new ArrayList<>();
 
     protected Tank(int id, float x, float y, float angle, BufferedImage img) {
         super(x, y, img);
@@ -45,9 +48,17 @@ public class Tank extends BreakableObject implements Movable {
 
     protected float getScreenY() { return this.sy; }
 
-    private float getBarrelX() { return (float) (25 * Math.cos(Math.toRadians(this.angle))); }
+    protected int getLives() { return this.lives; }
 
-    private float getBarrelY() { return (float) (25 * Math.sin(Math.toRadians(this.angle))); }
+    protected void setLives(int lives) { this.lives = lives; }
+
+    protected void setSpeed(float speed) { this.R = speed; }
+
+    protected void setCD(int cd) { this.cd = cd; }
+
+    protected List<Powerup> getActivePowerups() { return this.activePowerups; }
+
+    protected void addPowerup(Powerup p) { this.activePowerups.add(p); }
 
     public void pressed(Direction dir) {
         keysPressed.add(dir);
@@ -71,22 +82,30 @@ public class Tank extends BreakableObject implements Movable {
         if(this.keysPressed.contains(Direction.RIGHT)) {
             this.rotateRight();
         }
-
-        this.hitbox.setLocation((int) this.x, (int) this.y);
-        centerScreen();
-
         if(this.keysPressed.contains(Direction.SHOOT) && System.currentTimeMillis() > this.lastShot + this.cd) {
             this.lastShot = System.currentTimeMillis();
-            Projectile p = new Projectile(this.ID, (int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
-            state.add(p);
-            ResourceManager.getSound("shot").play(0.4f);
-            state.add(new Animation(() -> new Point2D.Float(
-                    this.x + this.img.getWidth() / 2f + this.getBarrelX(),
-                    this.y + this.img.getHeight() / 2f + this.getBarrelY()
-                    ),
-                    ResourceManager.getAnim("shot")));
+            this.shoot(state);
         }
+
+        this.hitbox.setLocation((int) this.x, (int) this.y);
+        this.centerScreen();
     }
+
+    private void shoot(GameState state) {
+        Projectile p = new Projectile(this.ID, (int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
+        state.add(p);
+        ResourceManager.getSound("shot").play(0.4f);
+        state.add(new Animation(() -> new Point2D.Float(
+                this.x + this.img.getWidth() / 2f + this.getBarrelX(),
+                this.y + this.img.getHeight() / 2f + this.getBarrelY()
+                ),
+                ResourceManager.getAnim("shot"))
+        );
+    }
+
+    private float getBarrelX() { return (float) (25 * Math.cos(Math.toRadians(this.angle))); }
+
+    private float getBarrelY() { return (float) (25 * Math.sin(Math.toRadians(this.angle))); }
 
     private void rotateLeft() {
         this.angle -= this.ROTATIONSPEED;
@@ -116,6 +135,10 @@ public class Tank extends BreakableObject implements Movable {
     protected void handleCollision(GameObject by, GameState state) {
         if(by instanceof Projectile p && p.getOwnerID() == this.ID) { return; }
 
+        if(by instanceof Powerup p) {
+            if(!p.hasBeenPickedUp()) { p.handleCollision(this, state); }
+            return;
+        }
         if(this.keysPressed.contains(Direction.UP)) {
             this.x -= this.vx;
             this.y -= this.vy;
@@ -127,6 +150,9 @@ public class Tank extends BreakableObject implements Movable {
 
     @Override
     protected void damage(int amount) {
+        for(Powerup p : this.activePowerups) {
+            if(p instanceof Shield) { return; }
+        }
         this.health -= amount;
         if(this.health <= 0) {
             this.lives -= 1;
@@ -156,53 +182,20 @@ public class Tank extends BreakableObject implements Movable {
         this.y = boundsCheck(this.y, 30, GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y);
     }
 
-    // this is to help fix my jitter bug
-
-//    private void centerScreen() {
-//        this.sx = this.x - GameConstants.GAME_SCREEN_WIDTH / 4f;
-//        this.sy = this.y - GameConstants.GAME_SCREEN_HEIGHT / 2f;
-//        if(this.sx < 0) {
-//            this.sx = 0;
-//        }
-//        if(this.sx > GameConstants.WORLD_WIDTH - GameConstants.GAME_SCREEN_WIDTH / 2f) {
-//            this.sx = GameConstants.WORLD_WIDTH - GameConstants.GAME_SCREEN_WIDTH / 2f;
-//        }
-//        if(this.sy < 0) {
-//            this.sy = 0;
-//        }
-//        if(this.sy > GameConstants.WORLD_HEIGHT - GameConstants.GAME_SCREEN_HEIGHT) {
-//            this.sy = GameConstants.WORLD_HEIGHT - GameConstants.GAME_SCREEN_HEIGHT;
-//        }
-//    }
-//
-//    private void checkBorder() {
-//        if (x < 30) {
-//            x = 30;
-//        }
-//        if (x >= GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X) {
-//            x = GameConstants.WORLD_WIDTH - TANK_DIST_FROM_EDGE_X;
-//        }
-//        if (y < 30) {
-//            y = 30;
-//        }
-//        if (y >= GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y) {
-//            y = GameConstants.WORLD_HEIGHT - TANK_DIST_FROM_EDGE_Y;
-//        }
-//    }
-
     @Override
     public void drawOnto(Graphics g) {
         AffineTransform rotation = AffineTransform.getTranslateInstance(x, y);
         rotation.rotate(Math.toRadians(angle), this.img.getWidth() / 2.0, this.img.getHeight() / 2.0);
         Graphics2D g2d = (Graphics2D) g;
         g2d.drawImage(this.img, rotation, null);
-        for(int i = 0; i < 3; i++) {
+        for(int i = 0; i < this.lives; i++) {
+            int posAdjust = (20 * i) - (10 * (this.lives - 3)) - 3;
             if(i == (this.lives - 1) && this.health == 1) {
-                g.drawImage(ResourceManager.getSprite("halfheart"), (int) this.x - 3 + (20 * i), (int) this.y - 20, null);
+                g.drawImage(ResourceManager.getSprite("halfheart"), (int) this.x + posAdjust, (int) this.y - 20, null);
             } else if(this.lives >= i + 1) {
-                g.drawImage(ResourceManager.getSprite("fullheart"), (int) this.x - 3 + (20 * i), (int) this.y - 20, null);
+                g.drawImage(ResourceManager.getSprite("fullheart"), (int) this.x + posAdjust, (int) this.y - 20, null);
             } else {
-                g.drawImage(ResourceManager.getSprite("emptyheart"), (int) this.x - 3 + (20 * i), (int) this.y - 20, null);
+                g.drawImage(ResourceManager.getSprite("emptyheart"), (int) this.x + posAdjust, (int) this.y - 20, null);
             }
         }
     }

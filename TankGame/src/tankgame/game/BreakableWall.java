@@ -18,6 +18,10 @@ public class BreakableWall extends BreakableObject {
             ResourceManager.getSound("wallcrumble").play(0.4f);
             state.add(new Animation(() -> new Point2D.Float(this.x + 16, this.y + 16),
                     ResourceManager.getAnim("wallcrumble")));
+            if(Math.random() > 0.5) {
+                String randomNum = String.valueOf((int) Math.floor(Math.random() * 4) + 3);
+                state.add(GameObject.newInstance(randomNum, (int) this.x, (int) this.y));
+            }
         }
     }
 }

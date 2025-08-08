@@ -22,6 +22,10 @@ public abstract class GameObject {
         return switch(type) {
             case "1" -> new UnbreakableWall(x, y, ResourceManager.getSprite("unbreakable"));
             case "2" -> new BreakableWall(x, y, ResourceManager.getSprite("breakable"));
+            case "3" -> new Speed(x, y, ResourceManager.getSprite("speed"));
+            case "4" -> new ExtraLife(x, y, ResourceManager.getSprite("life"));
+            case "5" -> new Spray(x, y, ResourceManager.getSprite("spray"));
+            case "6" -> new Shield(x, y, ResourceManager.getSprite("shield"));
             default -> throw new IllegalArgumentException("unknown object type: " + type);
         };
     }
