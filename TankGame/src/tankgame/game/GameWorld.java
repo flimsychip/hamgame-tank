@@ -32,7 +32,8 @@ public class GameWorld extends JPanel implements Runnable {
         this.world = new BufferedImage(GameConstants.WORLD_WIDTH,
                 GameConstants.WORLD_HEIGHT,
                 BufferedImage.TYPE_INT_RGB);
-        this.gameState.setObjList(MapLoader.loadObjs("map1"));
+        int random = (int) Math.floor((Math.random() * 3) + 1);
+        this.gameState.setObjList(MapLoader.loadObjs("map" + random));
 
         this.lf.getJf().addKeyListener(new TankControl(this.t1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE));
         this.lf.getJf().addKeyListener(new TankControl(this.t2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT, KeyEvent.VK_CONTROL));
