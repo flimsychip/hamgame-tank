@@ -12,6 +12,8 @@ speed : powerups/speed.png
 life : powerups/health.png
 spray : powerups/Shell.gif
 shield : powerups/shield.png
+musicon : sounds/musicon.png
+musicoff : sounds/musicoff.png
 end sprites
 
 shot : bulletshoot

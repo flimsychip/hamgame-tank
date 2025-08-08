@@ -46,8 +46,14 @@ public class GameState {
 
     public void clear() {
         this.allObjs.clear();
+        this.anims.clear();
         this.movables.clear();
         this.breakables.clear();
+        this.spawnedPowerups.clear();
+        this.toAdd.clear();
+        this.toRemove.clear();
+        this.t1.reset();
+        this.t2.reset();
     }
 
     private void updateAdditions() {

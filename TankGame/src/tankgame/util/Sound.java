@@ -1,7 +1,6 @@
 package tankgame.util;
 
 import javax.sound.sampled.*;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 public class Sound {
@@ -31,6 +30,5 @@ public class Sound {
 
     public void loopCont() {
         this.clip.loop(Clip.LOOP_CONTINUOUSLY);
-        this.clip.start();
     }
 }

@@ -71,9 +71,13 @@ public class ResourceManager {
                 ResourceManager.class.getClassLoader().getResourceAsStream("sounds/" + path),
                 "could not find " + path);
         AudioInputStream audioIn = AudioSystem.getAudioInputStream(in);
-        byte[] audioData = audioIn.readAllBytes();
+        ByteArrayOutputStream byteArrOut = new ByteArrayOutputStream();
+        AudioSystem.write(audioIn, AudioFileFormat.Type.WAVE, byteArrOut);
+        byte[] audioData = byteArrOut.toByteArray();
+        ByteArrayInputStream byteArrIn = new ByteArrayInputStream(audioData);
+        AudioInputStream clipStream = AudioSystem.getAudioInputStream(byteArrIn);
         Clip c = AudioSystem.getClip();
-        c.open(audioIn);
+        c.open(clipStream);
         return new Sound(c, audioData);
     }
 

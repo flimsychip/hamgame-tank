@@ -13,14 +13,46 @@ import java.awt.image.BufferedImage;
 
 public class GameWorld extends JPanel implements Runnable {
 
+    private final Launcher lf;
     private BufferedImage world;
     private GameState gameState = new GameState();
     private Tank t1 = gameState.getT1();
     private Tank t2 = gameState.getT2();
-    private final Launcher lf;
+    private boolean running;
+    private boolean musicOn = false;
+    private JButton musicButton;
 
     public GameWorld(Launcher lf) {
         this.lf = lf;
+        this.setLayout(null);
+
+        JButton endGameButton = new JButton("end game");
+        endGameButton.setBounds(GameConstants.GAME_SCREEN_WIDTH - 120, 10, 100, 30);
+        endGameButton.setFocusable(false);
+        endGameButton.addActionListener(e -> {
+            this.lf.setWinner("none");
+            this.running = false;
+        });
+        this.add(endGameButton);
+
+        this.musicButton = new JButton(new ImageIcon(ResourceManager.getSprite("musicoff")));
+        this.musicButton.setBounds(GameConstants.GAME_SCREEN_WIDTH - 170, 5, 40, 40);
+        this.musicButton.setFocusable(false);
+        this.musicButton.setContentAreaFilled(false);
+        this.musicButton.setBorderPainted(false);
+        this.musicButton.addActionListener(e -> toggleMusic());
+        this.add(this.musicButton);
+    }
+
+    private void toggleMusic() {
+        if(this.musicOn) {
+            ResourceManager.getSound("bg").stop();
+            this.musicButton.setIcon(new ImageIcon(ResourceManager.getSprite("musicoff")));
+        } else {
+            ResourceManager.getSound("bg").loopCont();
+            this.musicButton.setIcon(new ImageIcon(ResourceManager.getSprite("musicon")));
+        }
+        this.musicOn = !this.musicOn;
     }
 
     /**
@@ -28,7 +60,6 @@ public class GameWorld extends JPanel implements Runnable {
      * initial state as well.
      */
     public void initializeGame() {
-//        ResourceManager.getSound("bg").loopCont();
         this.world = new BufferedImage(GameConstants.WORLD_WIDTH,
                 GameConstants.WORLD_HEIGHT,
                 BufferedImage.TYPE_INT_RGB);
@@ -46,12 +77,16 @@ public class GameWorld extends JPanel implements Runnable {
      */
     public void resetGame() {
         this.gameState.clear();
+        ResourceManager.getSound("bg").stop();
+        this.musicOn = false;
+        this.musicButton.setIcon(new ImageIcon(ResourceManager.getSprite("musicoff")));
     }
 
     @Override
     public void run() {
+        this.running = true;
         try {
-            while(this.gameState.updateState()) {
+            while(this.running && this.gameState.updateState()) {
                 this.repaint();   // redraw game
                 /*
                  * Sleep for 1000/144 ms (~6.9ms). This is done to have our
@@ -63,7 +98,8 @@ public class GameWorld extends JPanel implements Runnable {
             System.out.println(ignored);
         }
         // this is hardcoded because im too lazy to change the tank/projectile IDs to strings
-        this.lf.setWinner(this.t2.isDestroyed() ? "grey" : "brown");
+        if(this.t1.isDestroyed()) { this.lf.setWinner("brown hammy"); }
+        if(this.t2.isDestroyed()) { this.lf.setWinner("grey hammy"); }
         this.resetGame();
         this.lf.setFrame("end");
     }
@@ -107,7 +143,8 @@ public class GameWorld extends JPanel implements Runnable {
     }
 
     private void buildSplitScreen(Graphics g) {
-        BufferedImage left = this.world.getSubimage((int) this.t1.getScreenX(),
+        BufferedImage left = this.world.getSubimage(
+                (int) this.t1.getScreenX(),
                 (int) this.t1.getScreenY(),
                 GameConstants.GAME_SCREEN_WIDTH / 2,
                 GameConstants.GAME_SCREEN_HEIGHT);
@@ -116,7 +153,8 @@ public class GameWorld extends JPanel implements Runnable {
         g.setColor(Color.WHITE);
         g.fillRect(GameConstants.GAME_SCREEN_WIDTH / 2 - 2, 0, 4, GameConstants.GAME_SCREEN_HEIGHT);
 
-        BufferedImage right = this.world.getSubimage((int) this.t2.getScreenX(),
+        BufferedImage right = this.world.getSubimage(
+                (int) this.t2.getScreenX(),
                 (int) this.t2.getScreenY(),
                 GameConstants.GAME_SCREEN_WIDTH / 2,
                 GameConstants.GAME_SCREEN_HEIGHT);

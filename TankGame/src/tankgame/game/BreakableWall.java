@@ -5,6 +5,7 @@ import tankgame.util.ResourceManager;
 
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
+import java.awt.image.RescaleOp;
 
 public class BreakableWall extends BreakableObject {
     protected BreakableWall(float x, float y, BufferedImage img) {
@@ -14,6 +15,8 @@ public class BreakableWall extends BreakableObject {
 
     @Override
     protected void handleCollision(GameObject hit, GameState state) {
+        RescaleOp op = new RescaleOp(0.6f, -1, null);
+        this.img = op.filter(this.img, null);
         if(this.isDestroyed()) {
             ResourceManager.getSound("wallcrumble").play(0.4f);
             state.add(new Animation(() -> new Point2D.Float(this.x + 16, this.y + 16),

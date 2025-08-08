@@ -168,6 +168,22 @@ public class Tank extends BreakableObject implements Movable {
         return this.lives <= 0;
     }
 
+    protected void reset() {
+        this.lives = 3;
+        this.health = 2;
+        this.lastShot = 0;
+        this.activePowerups.clear();
+        this.keysPressed.clear();
+        // hardcoded instead of adding more fields, game won't ever have more than 2 players
+        if(this.ID == 1) {
+            this.x = 300;
+            this.y = 300;
+        } else {
+            this.x = 1700;
+            this.y = 1200;
+        }
+    }
+
     private float boundsCheck(float value, float min, float max) {
         return Math.max(min, Math.min(max, value));
     }
