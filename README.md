@@ -16,7 +16,7 @@ The jar folder will store the built jar of your term project.
 
 # Required Information when Submitting Tank Game
 
-## Version of Java Used: 21.0.7
+## Version of Java Used: 23.0.2
 
 ## IDE used: IntelliJ IDEA 2024.2.0.1
 
@@ -29,7 +29,8 @@ Terminal: Compile the relevant files with `javac -d target TankGame.*`
  
 ## Steps to run your Project: 
 IntelliJ: Navigate to Launcher, click the play button next to main()\
-Terminal: Run with `java -cp target TankGame/src/tankgame/Launcher.java`. The project must already be compiled
+Terminal: Run jar with `java -jar jar/tankgame-flimsychip.jar`. You must be in the repo's root directory\
+OR run with `java -cp target TankGame/src/tankgame/Launcher.java`. The project must already be compiled
 
 ## Controls to play your Game:
 
