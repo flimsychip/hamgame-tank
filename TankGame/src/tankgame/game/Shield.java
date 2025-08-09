@@ -1,6 +1,9 @@
 package tankgame.game;
 
+import tankgame.util.ResourceManager;
+
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 
 public class Shield extends Powerup {
@@ -17,9 +20,11 @@ public class Shield extends Powerup {
     protected void drawOnto(Graphics g) {
         super.drawOnto(g);
         if(this.pickedUp && this.time > 0) {
+            AffineTransform at = AffineTransform.getTranslateInstance(this.target.getX() - this.target.img.getWidth() / 4f, this.target.getY() - this.target.img.getHeight() / 4f);
+            at.scale(1.25, 1.25);
             Graphics2D g2 = (Graphics2D) g;
             g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.6f));
-            g2.drawImage(this.img, (int) this.target.getX() + this.target.img.getWidth() / 2, (int) this.target.getY() + this.target.img.getHeight() / 2, null);
+            g2.drawImage(ResourceManager.getSprite("bigshield"), at, null);
             g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1));
         }
     }

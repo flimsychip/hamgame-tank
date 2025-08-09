@@ -20,11 +20,16 @@ The jar folder will store the built jar of your term project.
 
 ## IDE used: IntelliJ IDEA 2024.2.0.1
 
-## Steps to Import project into IDE:
-
-## Steps to Build Your Project:
+## Steps to Import project into IDE: 
+IntelliJ: Open from files, repo must be cloned onto machine\
+Terminal: Clone the repo from Github using `git clone <link>`, open from files
+## Steps to Build Your Project: 
+IntelliJ: The IDE will build automatically as part of its run process. Just click the play button\
+Terminal: Compile the relevant files with `javac -d target TankGame.*`
  
-## Steps to run your Project:
+## Steps to run your Project: 
+IntelliJ: Navigate to Launcher, click the play button next to main()\
+Terminal: Run with `java -cp target TankGame/src/tankgame/Launcher.java`. The project must already be compiled
 
 ## Controls to play your Game:
 
@@ -34,6 +39,6 @@ The jar folder will store the built jar of your term project.
 |  Backward     | S        | Down     |
 |  Rotate left  | A        | Left     |
 |  Rotate Right | D        | Right    |
-|  Shoot        |          |          |
+|  Shoot        | Space    | Ctrl     |
 
 <!-- You may add more controls if you need to. -->

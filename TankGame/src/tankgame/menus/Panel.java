@@ -9,7 +9,7 @@ import java.awt.image.BufferedImage;
 
 public abstract class Panel extends JPanel {
     private final Launcher lf;
-    private BufferedImage menuBackground;
+    protected BufferedImage menuBackground;
     protected JButton start = new JButton();
     protected JButton exit = new JButton();
 
@@ -19,12 +19,12 @@ public abstract class Panel extends JPanel {
         this.setBackground(Color.BLACK);
         this.setLayout(null);
 
-        this.start.setFont(new Font("Courier New", Font.BOLD, 24));
+        this.start.setFont(new Font("Verdana", Font.BOLD, 24));
         this.start.setBounds((this.getWidth() + 250) / 2, 300, 250, 50);
         this.start.addActionListener((actionEvent -> this.lf.setFrame("game")));
 
         this.exit.setText("exit");
-        this.exit.setFont(new Font("Courier New", Font.BOLD, 24));
+        this.exit.setFont(new Font("Verdana", Font.BOLD, 24));
         this.exit.setBounds((this.getWidth() + 250) / 2, 400, 250, 50);
         this.exit.addActionListener((actionEvent -> this.lf.closeGame()));
     }

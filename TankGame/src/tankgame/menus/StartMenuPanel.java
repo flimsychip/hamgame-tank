@@ -11,7 +11,7 @@ public class StartMenuPanel extends Panel {
 
         this.start.setText("start game");
         JButton helpButton = new JButton("help");
-        helpButton.setFont(new Font("Courier New", Font.BOLD, 24));
+        helpButton.setFont(new Font("Verdana", Font.BOLD, 24));
         helpButton.setBounds((this.getWidth() + 250) / 2, 350, 250, 50);
         helpButton.addActionListener((actionEvent -> lf.setFrame("help")));
 

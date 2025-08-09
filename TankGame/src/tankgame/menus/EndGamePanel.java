@@ -1,6 +1,7 @@
 package tankgame.menus;
 
 import tankgame.Launcher;
+import tankgame.util.ResourceManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,10 +13,11 @@ public class EndGamePanel extends Panel {
         super(lf);
 
         this.winner.setText("winner: none");
-        this.winner.setForeground(Color.WHITE);
-        this.winner.setFont(new Font("Courier New", Font.BOLD, 24));
-        this.winner.setBounds((this.getWidth() + 300) / 2, 250, 300, 50);
+        this.winner.setForeground(Color.RED);
+        this.winner.setFont(new Font("Verdana", Font.BOLD, 24));
+        this.winner.setBounds(100, 300, 350, 50);
         this.start.setText("restart game");
+        this.start.setBounds((this.getWidth() + 250) / 2, 350, 250, 50);
 
         this.add(this.winner);
         this.add(this.start);
@@ -24,5 +26,10 @@ public class EndGamePanel extends Panel {
 
     public void setWinner(String winner) {
         this.winner.setText("winner: " + winner);
+        if(winner.equals("grey hammy")) {
+            this.menuBackground = ResourceManager.getSprite("greywin");
+        } else {
+            this.menuBackground = ResourceManager.getSprite("brownwin");
+        }
     }
 }

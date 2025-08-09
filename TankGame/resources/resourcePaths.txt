@@ -1,4 +1,4 @@
-menu : menu/title.png
+menu : menu/hamtitle.png
 tank1 : tank/hammy1.png
 tank2 : tank/hammy2.png
 projectile : bullet/sunflowerseed.png
@@ -8,12 +8,15 @@ emptyheart : tank/heartempty.png
 bg : floor/wood.png
 unbreakable : wall/crate1.png
 breakable : wall/crate2.png
-speed : powerups/speed.png
-life : powerups/health.png
-spray : powerups/Shell.gif
-shield : powerups/shield.png
+speed : powerups/hamwheel2.png
+life : powerups/hambottle.png
+spray : powerups/bigseed.png
+shield : powerups/hamball.png
+bigshield : powerups/hamball_big.png
 musicon : sounds/musicon.png
 musicoff : sounds/musicoff.png
+greywin : menu/greyhamwin.png
+brownwin: menu/brownhamwin.png
 end sprites
 
 shot : bulletshoot
