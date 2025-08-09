@@ -42,7 +42,7 @@ public class Launcher {
 
     public Launcher() {
         this.jf = new JFrame(); // creating a new JFrame object
-        this.jf.setTitle("awesome tanks"); // setting the title of the JFrame window.
+        this.jf.setTitle("awesome hams"); // setting the title of the JFrame window.
         // when the GUI is closed, this will also shut down the VM
         this.jf.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
