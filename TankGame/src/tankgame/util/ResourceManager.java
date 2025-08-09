@@ -4,6 +4,7 @@ import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
+import java.net.URL;
 import java.util.*;
 import java.util.Map;
 
@@ -67,10 +68,10 @@ public class ResourceManager {
     }
 
     private static Sound loadSound(String path) throws IOException, UnsupportedAudioFileException, LineUnavailableException {
-        InputStream in = Objects.requireNonNull(
-                ResourceManager.class.getClassLoader().getResourceAsStream("sounds/" + path),
+        URL url = Objects.requireNonNull(
+                ResourceManager.class.getClassLoader().getResource("sounds/" + path),
                 "could not find " + path);
-        AudioInputStream audioIn = AudioSystem.getAudioInputStream(in);
+        AudioInputStream audioIn = AudioSystem.getAudioInputStream(url);
         ByteArrayOutputStream byteArrOut = new ByteArrayOutputStream();
         AudioSystem.write(audioIn, AudioFileFormat.Type.WAVE, byteArrOut);
         byte[] audioData = byteArrOut.toByteArray();
