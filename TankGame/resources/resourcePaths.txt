@@ -21,7 +21,7 @@ end sprites
 
 shot : star
 wallcrumble : puffsmoke
-powerup : powerpick
+powerup : powerup
 end anims
 
 bg : Music.mid

@@ -38,7 +38,7 @@ public abstract class Powerup extends GameObject {
     @Override
     protected void handleCollision(GameObject by, GameState state) {
         if(by instanceof Tank t) {
-            state.add(new Animation(() -> new Point2D.Float(t.getX() + 16, t.getY()), ResourceManager.getAnim("powerup")));
+            state.add(new Animation(() -> new Point2D.Float(t.getX() + 20, t.getY() + 16), ResourceManager.getAnim("powerup")));
             ResourceManager.getSound("powerup").play(0.2f);
             this.pickedUp = true;
             this.target = t;
