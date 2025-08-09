@@ -98,13 +98,8 @@ public class ResourceManager {
     }
 
     public static void loadAssets() {
-        File rsrcFile = new File("TankGame/resources/resourcePaths.txt");
-        Scanner scan;
-        try {
-            scan = new Scanner(rsrcFile);
-        } catch(FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        InputStream input = ResourceManager.class.getClassLoader().getResourceAsStream("resourcePaths.txt");
+        Scanner scan = new Scanner(input);
         ResourceManager.loadSprites(scan);
         ResourceManager.loadAnims(scan);
         ResourceManager.loadSounds(scan);
