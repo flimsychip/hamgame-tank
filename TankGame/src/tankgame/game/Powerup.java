@@ -67,7 +67,7 @@ public abstract class Powerup extends GameObject {
         g.setColor(Color.WHITE);
         if(this.target.getID() == 1) {
             g.drawImage(this.img, x, y, null);
-            g.drawString(this.time / 144 + "s " + this.time % 144 + "ms", x + 20, y + 10);
+            g.drawString(this.time / 144 + "s " + this.time % 144 + "ms", x + 40, y + 10);
         } else {
             g.drawString(this.time / 144 + "s " + this.time % 144 + "ms", x - 60, y + 10);
             g.drawImage(this.img, x, y, null);

@@ -19,7 +19,7 @@ greywin : menu/greyhamwin.png
 brownwin: menu/brownhamwin.png
 end sprites
 
-shot : bulletshoot
+shot : star
 wallcrumble : puffsmoke
 powerup : powerpick
 end anims

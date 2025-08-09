@@ -95,17 +95,12 @@ public class Tank extends BreakableObject implements Movable {
         Projectile p = new Projectile(this.ID, (int) this.x + 25, (int) this.y + 25, this.angle, ResourceManager.getSprite("projectile"));
         state.add(p);
         ResourceManager.getSound("shot").play(0.4f);
-        state.add(new Animation(() -> new Point2D.Float(
-                this.x + this.img.getWidth() / 2f + this.getBarrelX(),
-                this.y + this.img.getHeight() / 2f + this.getBarrelY()
-                ),
-                ResourceManager.getAnim("shot"))
+        Point2D.Float randPoint = new Point2D.Float(
+                (float) (this.x + this.img.getWidth() / 2f + (Math.random() * 100) - 50),
+                (float) (this.y + this.img.getHeight() / 2f + (Math.random() * 100) - 50)
         );
+        state.add(new Animation(() -> randPoint, ResourceManager.getAnim("shot")));
     }
-
-    private float getBarrelX() { return (float) (25 * Math.cos(Math.toRadians(this.angle))); }
-
-    private float getBarrelY() { return (float) (25 * Math.sin(Math.toRadians(this.angle))); }
 
     private void rotateLeft() {
         this.angle -= this.ROTATIONSPEED;
