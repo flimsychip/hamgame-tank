@@ -1,7 +1,5 @@
 package tankgame.util;
 
-import tankgame.game.GameObject;
-
 import java.awt.*;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
