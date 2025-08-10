@@ -29,7 +29,7 @@ Terminal: Compile the relevant files with `javac -d target TankGame.*`
  
 ## Steps to run your Project: 
 IntelliJ: Navigate to Launcher, click the play button next to main()\
-Terminal: Run jar with `java -jar jar/tankgame-flimsychip.jar`. You must be in the repo's root directory\
+Terminal: Run jar by opening, or with `java -jar jar/tankgame-flimsychip.jar` via CLI. You must be in the repo's root directory (or adjust the path)\
 OR run with `java -cp target TankGame/src/tankgame/Launcher.java`. The project must already be compiled
 
 ## Controls to play your Game:
